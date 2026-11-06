@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-body: 'Manrope', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --color-bg: #080a12;
+  --color-bg-soft: #0d111c;
+  --color-surface: #141b2d;
+  --color-surface-hover: #1c2438;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-text: #eef0f6;
+  --color-text-dim: #9aa3b8;
+  --color-text-faint: #6b7385;
+
+  --color-accent: #f4b740;
+  --color-accent-strong: #ffd37a;
+  --color-accent-dim: #8a6a26;
+  --color-accent-ink: #1a1203;
+
+  --color-danger: #e2434d;
+  --color-success: #3ac08b;
+
+  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(244, 183, 64, 0.25), 0 12px 28px -8px rgba(244, 183, 64, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --container-max: 1360px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgba(244, 183, 64, 0.1), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgba(226, 67, 77, 0.08), transparent 55%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-hover);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-dim);
+}

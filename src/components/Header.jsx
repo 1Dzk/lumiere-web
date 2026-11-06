@@ -1,0 +1,71 @@
+import { useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { useModal } from '../context/ModalContext'
+import { CloseIcon, MenuIcon, MoonIcon, SearchIcon } from './icons/Icons'
+import styles from './Header.module.css'
+
+export default function Header({ menuAberto, onToggleMenu }) {
+  const { usuario, logado, logout } = useAuth()
+  const { abrirAuthModal } = useModal()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const [busca, setBusca] = useState(searchParams.get('q') ?? '')
+
+  function aoBuscar(evento) {
+    evento.preventDefault()
+    const termo = busca.trim()
+    navigate(termo ? `/?q=${encodeURIComponent(termo)}` : '/')
+  }
+
+  return (
+    <header className={styles.header}>
+      <div className={`container ${styles.headerInner}`}>
+        <Link to="/" className={styles.logo}>
+          <span className={styles.logoGlow}>
+            <MoonIcon className={styles.logoIcon} />
+          </span>
+          Lumiere
+        </Link>
+
+        <form onSubmit={aoBuscar} className={styles.searchForm}>
+          <SearchIcon className={styles.searchIcon} />
+          <input
+            type="text"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar filmes e séries..."
+            className={styles.searchInput}
+          />
+          <button type="submit" className={styles.searchButton}>
+            Buscar
+          </button>
+        </form>
+
+        <div className={styles.userArea}>
+          {logado ? (
+            <>
+              <span className={styles.greeting}>Olá, {usuario.nome}</span>
+              <button onClick={logout} className={styles.ghostButton}>
+                Sair
+              </button>
+            </>
+          ) : (
+            <button onClick={abrirAuthModal} className={styles.primaryButton}>
+              Entrar
+            </button>
+          )}
+
+          <button
+            onClick={onToggleMenu}
+            className={styles.menuButton}
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+          >
+            {menuAberto ? <CloseIcon className={styles.menuIcon} /> : <MenuIcon className={styles.menuIcon} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
