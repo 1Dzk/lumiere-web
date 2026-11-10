@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import NavTabs from './components/NavTabs'
@@ -17,6 +17,7 @@ import Notificacoes from './pages/Notificacoes'
 
 export default function App() {
   const [menuAberto, setMenuAberto] = useState(false)
+  const fecharMenu = useCallback(() => setMenuAberto(false), [])
 
   return (
     <BrowserRouter>
@@ -25,7 +26,7 @@ export default function App() {
           <LibraryProvider>
             <ModalProvider>
               <Header menuAberto={menuAberto} onToggleMenu={() => setMenuAberto((v) => !v)} />
-              <NavTabs aberto={menuAberto} onNavigate={() => setMenuAberto(false)} />
+              <NavTabs aberto={menuAberto} onFechar={fecharMenu} />
               <main>
                 <Routes>
                   <Route path="/" element={<Home />} />

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useModal } from '../context/ModalContext'
-import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, UserAvatarIcon } from './icons/Icons'
+import { MenuIcon, MoonIcon, SearchIcon, UserAvatarIcon } from './icons/Icons'
 import NotificationBell from './NotificationBell'
 import styles from './Header.module.css'
 
@@ -21,13 +21,24 @@ export default function Header({ menuAberto, onToggleMenu }) {
 
   return (
     <header className={styles.header}>
-      <div className={`container ${styles.headerInner}`}>
-        <Link to="/" className={styles.logo}>
-          <span className={styles.logoGlow}>
-            <MoonIcon className={styles.logoIcon} />
-          </span>
-          Lumiere
-        </Link>
+      <div className={styles.headerInner}>
+        <div className={styles.brand}>
+          <button
+            onClick={onToggleMenu}
+            className={styles.menuButton}
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+            aria-controls="menu-lateral"
+          >
+            <MenuIcon className={styles.menuIcon} />
+          </button>
+          <Link to="/" className={styles.logo}>
+            <span className={styles.logoGlow}>
+              <MoonIcon className={styles.logoIcon} />
+            </span>
+            Lumiere
+          </Link>
+        </div>
 
         <form onSubmit={aoBuscar} className={styles.searchForm}>
           <SearchIcon className={styles.searchIcon} />
@@ -62,15 +73,6 @@ export default function Header({ menuAberto, onToggleMenu }) {
               Entrar
             </button>
           )}
-
-          <button
-            onClick={onToggleMenu}
-            className={styles.menuButton}
-            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={menuAberto}
-          >
-            {menuAberto ? <CloseIcon className={styles.menuIcon} /> : <MenuIcon className={styles.menuIcon} />}
-          </button>
         </div>
       </div>
     </header>
