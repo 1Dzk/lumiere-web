@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useLibrary } from '../context/LibraryContext'
 import { useModal } from '../context/ModalContext'
-import { BellIcon, HeartIcon } from './icons/Icons'
+import { BellIcon, HeartIcon, StarIcon } from './icons/Icons'
 import styles from './TituloCard.module.css'
 
 export const tipoParaUrl = (tipo) => (tipo === 'SERIE' ? 'serie' : 'filme')
+const rotuloTipo = { SERIE: 'Série', FILME: 'Filme' }
 
 export default function TituloCard({ titulo }) {
   const { logado } = useAuth()
@@ -13,6 +14,8 @@ export default function TituloCard({ titulo }) {
   const { abrirAuthModal } = useModal()
 
   const ano = titulo.dataLancamento?.slice(0, 4)
+  const nota = titulo.notaMedia ? titulo.notaMedia.toFixed(1) : null
+  const generos = titulo.generos?.slice(0, 2).join(', ')
 
   function aoClicarAcao(evento, acao) {
     evento.preventDefault()
@@ -33,6 +36,8 @@ export default function TituloCard({ titulo }) {
           <div className={styles.posterFallback}>{titulo.titulo}</div>
         )}
 
+        <span className={styles.typeBadge}>{rotuloTipo[titulo.tipo]}</span>
+
         <div className={styles.actions}>
           <button
             onClick={(e) => aoClicarAcao(e, toggleFavorito)}
@@ -49,13 +54,24 @@ export default function TituloCard({ titulo }) {
             <BellIcon filled={isDesejo(titulo.id)} className={styles.actionIcon} />
           </button>
         </div>
-      </div>
 
-      <div className={styles.tear} />
+        <div className={styles.scrim} />
 
-      <div className={styles.info}>
-        <h3 className={styles.titleText}>{titulo.titulo}</h3>
-        {ano && <span className={styles.year}>{ano}</span>}
+        <div className={styles.info}>
+          <h3 className={styles.titleText}>{titulo.titulo}</h3>
+          <div className={styles.metaRow}>
+            {nota && (
+              <span className={styles.rating}>
+                <StarIcon filled className={styles.ratingIcon} />
+                {nota}
+              </span>
+            )}
+            {nota && (ano || generos) && <span className={styles.dot}>·</span>}
+            {ano && <span>{ano}</span>}
+            {ano && generos && <span className={styles.dot}>·</span>}
+            {generos && <span className={styles.genres}>{generos}</span>}
+          </div>
+        </div>
       </div>
     </Link>
   )

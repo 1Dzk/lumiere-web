@@ -107,6 +107,15 @@ export function UserIcon(props) {
   )
 }
 
+export function UserAvatarIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <circle cx="12" cy="8.2" r="3.7" />
+      <path d="M4.5 20.2c0-4.1 3.4-6.8 7.5-6.8s7.5 2.7 7.5 6.8a0.9 0.9 0 0 1-0.9 0.9h-13.2a0.9 0.9 0 0 1-0.9-0.9z" />
+    </svg>
+  )
+}
+
 export function FilterIcon(props) {
   return (
     <svg {...base({ fill: 'none', ...props })}>

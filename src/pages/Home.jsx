@@ -3,25 +3,37 @@ import { useSearchParams } from 'react-router-dom'
 import * as catalogoApi from '../api/catalogo'
 import { ApiError } from '../api/client'
 import TituloGrid from '../components/TituloGrid'
+import TituloRow from '../components/TituloRow'
 import FilterBar from '../components/FilterBar'
 import { useToast } from '../context/ToastContext'
 import styles from './Page.module.css'
 
 const nomesTipo = { FILME: 'filmes', SERIE: 'séries' }
 
+const SECOES_GENERO = [
+  { id: 28, nome: 'Ação' },
+  { id: 35, nome: 'Comédia' },
+  { id: 878, nome: 'Ficção científica' },
+  { id: 18, nome: 'Drama' },
+]
+
 export default function Home() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const termo = searchParams.get('q')?.trim()
+  const tipo = searchParams.get('tipo') ?? ''
+  const genero = searchParams.get('genero') ?? ''
   const { notificar } = useToast()
 
-  const [tipo, setTipo] = useState('')
-  const [genero, setGenero] = useState('')
   const [generos, setGeneros] = useState([])
+  const temFiltro = Boolean(tipo) || Boolean(genero)
+  const modoSecoes = !termo && !temFiltro
 
   const [titulos, setTitulos] = useState([])
   const [carregando, setCarregando] = useState(true)
 
-  const temFiltro = Boolean(tipo) || Boolean(genero)
+  const [emAlta, setEmAlta] = useState([])
+  const [secoesGenero, setSecoesGenero] = useState({})
+  const [carregandoSecoes, setCarregandoSecoes] = useState(true)
 
   useEffect(() => {
     catalogoApi
@@ -35,14 +47,13 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
+    if (modoSecoes) return
     let cancelado = false
     setCarregando(true)
 
     const chamada = termo
       ? catalogoApi.buscar(termo)
-      : temFiltro
-        ? catalogoApi.descobrir({ tipo: tipo || undefined, genero: genero || undefined })
-        : catalogoApi.emAlta()
+      : catalogoApi.descobrir({ tipo: tipo || undefined, genero: genero || undefined })
 
     chamada
       .then((resultado) => {
@@ -58,21 +69,61 @@ export default function Home() {
     return () => {
       cancelado = true
     }
-  }, [termo, tipo, genero, temFiltro, notificar])
+  }, [modoSecoes, termo, tipo, genero, notificar])
+
+  useEffect(() => {
+    if (!modoSecoes) return
+    let cancelado = false
+    setCarregandoSecoes(true)
+
+    Promise.all([catalogoApi.emAlta(), ...SECOES_GENERO.map((secao) => catalogoApi.descobrir({ genero: secao.id }))])
+      .then(([resultadoEmAlta, ...resultadosPorGenero]) => {
+        if (cancelado) return
+        setEmAlta(resultadoEmAlta)
+        const mapa = {}
+        SECOES_GENERO.forEach((secao, indice) => {
+          mapa[secao.id] = resultadosPorGenero[indice]
+        })
+        setSecoesGenero(mapa)
+      })
+      .catch((erro) => {
+        if (!cancelado && erro instanceof ApiError) notificar(erro.message)
+      })
+      .finally(() => {
+        if (!cancelado) setCarregandoSecoes(false)
+      })
+
+    return () => {
+      cancelado = true
+    }
+  }, [modoSecoes, notificar])
+
+  function aoMudarTipo(novoTipo) {
+    const proximos = new URLSearchParams(searchParams)
+    novoTipo ? proximos.set('tipo', novoTipo) : proximos.delete('tipo')
+    setSearchParams(proximos)
+  }
+
+  function aoMudarGenero(novoGenero) {
+    const proximos = new URLSearchParams(searchParams)
+    novoGenero ? proximos.set('genero', novoGenero) : proximos.delete('genero')
+    setSearchParams(proximos)
+  }
 
   const nomeGenero = generos.find((g) => String(g.id) === genero)?.nome
+  const seriesEmAlta = emAlta.filter((item) => item.tipo === 'SERIE')
 
   function titulo() {
     if (termo) return `Resultados para "${termo}"`
-    if (temFiltro) return nomeGenero ? `${nomeGenero}` : tipo ? `Catálogo de ${nomesTipo[tipo]}` : 'Catálogo'
-    return 'Em alta'
+    if (temFiltro) return nomeGenero ?? (tipo ? `Catálogo de ${nomesTipo[tipo]}` : 'Catálogo')
+    return 'Catálogo'
   }
 
   function subtitulo() {
-    if (carregando) return 'Carregando...'
+    if (carregando && !modoSecoes) return 'Carregando...'
     if (termo) return `${titulos.length} título${titulos.length === 1 ? '' : 's'} encontrado${titulos.length === 1 ? '' : 's'}`
     if (temFiltro) return 'Ordenado por popularidade'
-    return 'Os filmes e séries mais buscados agora'
+    return 'Monte sua sessão: em alta, por gênero, ou use o filtro pra ir direto ao ponto'
   }
 
   return (
@@ -85,16 +136,37 @@ export default function Home() {
           generos={generos}
           tipo={tipo}
           genero={genero}
-          onChangeTipo={setTipo}
-          onChangeGenero={setGenero}
+          onChangeTipo={aoMudarTipo}
+          onChangeGenero={aoMudarGenero}
         />
       )}
 
-      <TituloGrid
-        titulos={titulos}
-        carregando={carregando}
-        mensagemVazio={termo ? 'Nenhum título encontrado.' : 'Nada encontrado com esse filtro.'}
-      />
+      {modoSecoes ? (
+        <>
+          <TituloRow titulo="Em alta" titulos={emAlta.slice(0, 14)} carregando={carregandoSecoes} />
+          <TituloRow
+            titulo="Séries em alta"
+            titulos={seriesEmAlta.slice(0, 14)}
+            carregando={carregandoSecoes}
+            verTudoHref="/?tipo=SERIE"
+          />
+          {SECOES_GENERO.map((secao) => (
+            <TituloRow
+              key={secao.id}
+              titulo={secao.nome}
+              titulos={secoesGenero[secao.id]}
+              carregando={carregandoSecoes}
+              verTudoHref={`/?genero=${secao.id}`}
+            />
+          ))}
+        </>
+      ) : (
+        <TituloGrid
+          titulos={titulos}
+          carregando={carregando}
+          mensagemVazio={termo ? 'Nenhum título encontrado.' : 'Nada encontrado com esse filtro.'}
+        />
+      )}
     </div>
   )
 }

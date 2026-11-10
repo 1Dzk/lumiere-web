@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useModal } from '../context/ModalContext'
-import { CloseIcon, MenuIcon, MoonIcon, SearchIcon } from './icons/Icons'
+import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, UserAvatarIcon } from './icons/Icons'
+import NotificationBell from './NotificationBell'
 import styles from './Header.module.css'
 
 export default function Header({ menuAberto, onToggleMenu }) {
@@ -45,7 +46,13 @@ export default function Header({ menuAberto, onToggleMenu }) {
         <div className={styles.userArea}>
           {logado ? (
             <>
-              <span className={styles.greeting}>Olá, {usuario.nome}</span>
+              <span className={styles.account}>
+                <span className={styles.avatar}>
+                  <UserAvatarIcon className={styles.avatarIcon} />
+                </span>
+                <span className={styles.greeting}>Olá, {usuario.nome}</span>
+              </span>
+              <NotificationBell />
               <button onClick={logout} className={styles.ghostButton}>
                 Sair
               </button>

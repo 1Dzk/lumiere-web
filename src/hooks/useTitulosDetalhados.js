@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import * as catalogoApi from '../api/catalogo'
 import { ApiError } from '../api/client'
-import TituloGrid from './TituloGrid'
 import { useToast } from '../context/ToastContext'
 
-export default function ListaTitulosUsuario({ itens, mensagemVazio }) {
+/** Busca o detalhe completo (nota, gêneros) de cada item de uma lista de favoritos/desejos,
+ * preservando `criadoEm` pra permitir ordenar por data de adição. */
+export function useTitulosDetalhados(itens) {
   const { notificar } = useToast()
   const [titulos, setTitulos] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -13,7 +14,11 @@ export default function ListaTitulosUsuario({ itens, mensagemVazio }) {
     let cancelado = false
     setCarregando(true)
 
-    Promise.all(itens.map((item) => catalogoApi.detalhe(item.tipo, item.tituloId)))
+    Promise.all(
+      itens.map((item) =>
+        catalogoApi.detalhe(item.tipo, item.tituloId).then((detalhe) => ({ ...detalhe, criadoEm: item.criadoEm })),
+      ),
+    )
       .then((detalhes) => {
         if (!cancelado) setTitulos(detalhes)
       })
@@ -29,5 +34,5 @@ export default function ListaTitulosUsuario({ itens, mensagemVazio }) {
     }
   }, [itens, notificar])
 
-  return <TituloGrid titulos={titulos} carregando={carregando} mensagemVazio={mensagemVazio} />
+  return { titulos, carregando }
 }

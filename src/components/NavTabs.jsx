@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { BellIcon, GridIcon, HeartIcon, StarIcon, TvIcon } from './icons/Icons'
+import { GridIcon, HeartIcon, StarIcon, TvIcon } from './icons/Icons'
 import styles from './NavTabs.module.css'
 
 const abas = [
@@ -7,7 +7,6 @@ const abas = [
   { to: '/favoritos', label: 'Favoritos', Icon: HeartIcon },
   { to: '/desejos', label: 'Desejos', Icon: StarIcon },
   { to: '/streamings', label: 'Streamings', Icon: TvIcon },
-  { to: '/notificacoes', label: 'Notificações', Icon: BellIcon },
 ]
 
 export default function NavTabs({ aberto, onNavigate }) {
