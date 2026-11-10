@@ -55,7 +55,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-text);
-  background-color: rgba(8, 10, 18, 0.72);
+  background-color: rgba(14, 19, 34, 0.72);
   backdrop-filter: blur(3px);
 }
 

@@ -64,7 +64,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 211, 122, 0.35), transparent 70%);
+  background: radial-gradient(circle at 35% 30%, rgba(239, 226, 184, 0.35), transparent 70%);
 }
 
 .itemIcon {

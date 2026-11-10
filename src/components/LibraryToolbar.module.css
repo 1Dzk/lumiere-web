@@ -51,8 +51,8 @@
 }
 
 .favoritos .statHero {
-  border-color: rgba(226, 67, 77, 0.35);
-  background-color: rgba(226, 67, 77, 0.08);
+  border-color: rgba(224, 122, 134, 0.35);
+  background-color: rgba(224, 122, 134, 0.08);
 }
 
 .desejos .statIcon {
@@ -60,6 +60,6 @@
 }
 
 .desejos .statHero {
-  border-color: rgba(244, 183, 64, 0.35);
-  background-color: rgba(244, 183, 64, 0.08);
+  border-color: rgba(217, 198, 143, 0.35);
+  background-color: rgba(217, 198, 143, 0.08);
 }

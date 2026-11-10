@@ -243,7 +243,7 @@
 }
 
 .removeButton:hover {
-  background-color: rgba(226, 67, 77, 0.12);
+  background-color: rgba(224, 122, 134, 0.12);
   color: var(--color-danger);
 }
 

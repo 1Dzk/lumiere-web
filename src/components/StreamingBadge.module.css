@@ -14,7 +14,7 @@
 
 .badgeClicavel:hover {
   border-color: var(--color-accent);
-  background-color: rgba(244, 183, 64, 0.08);
+  background-color: rgba(217, 198, 143, 0.08);
 }
 
 .logo {

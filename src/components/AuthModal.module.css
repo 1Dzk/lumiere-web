@@ -16,7 +16,7 @@
   border-radius: var(--radius-lg);
   padding: 2rem 1.75rem 1.75rem;
   background-color: var(--color-surface);
-  background-image: radial-gradient(22rem 14rem at 50% -20%, rgba(244, 183, 64, 0.16), transparent 70%);
+  background-image: radial-gradient(22rem 14rem at 50% -20%, rgba(217, 198, 143, 0.16), transparent 70%);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   position: relative;
@@ -63,14 +63,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 211, 122, 0.5), transparent 70%);
+  background: radial-gradient(circle at 35% 30%, rgba(239, 226, 184, 0.5), transparent 70%);
 }
 
 .brandIcon {
   height: 1.9rem;
   width: 1.9rem;
   color: var(--color-accent-strong);
-  filter: drop-shadow(0 0 8px rgba(244, 183, 64, 0.5));
+  filter: drop-shadow(0 0 8px rgba(217, 198, 143, 0.5));
 }
 
 .brandTitle {
@@ -181,7 +181,7 @@
   gap: 0.5rem;
   border-radius: var(--radius-sm);
   border-left: 3px solid var(--color-danger);
-  background-color: rgba(226, 67, 77, 0.1);
+  background-color: rgba(224, 122, 134, 0.1);
   padding: 0.6rem 0.75rem;
   font-size: 0.8rem;
   color: #ffb3b8;
