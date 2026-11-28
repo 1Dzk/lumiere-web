@@ -100,13 +100,15 @@ export default function Home() {
 
   function aoMudarTipo(novoTipo) {
     const proximos = new URLSearchParams(searchParams)
-    novoTipo ? proximos.set('tipo', novoTipo) : proximos.delete('tipo')
+    if (novoTipo) proximos.set('tipo', novoTipo)
+    else proximos.delete('tipo')
     setSearchParams(proximos)
   }
 
   function aoMudarGenero(novoGenero) {
     const proximos = new URLSearchParams(searchParams)
-    novoGenero ? proximos.set('genero', novoGenero) : proximos.delete('genero')
+    if (novoGenero) proximos.set('genero', novoGenero)
+    else proximos.delete('genero')
     setSearchParams(proximos)
   }
 
