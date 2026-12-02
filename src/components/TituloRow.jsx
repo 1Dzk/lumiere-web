@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import TituloCard from './TituloCard'
+import TituloCard from './TituloCard.jsx'
 import styles from './TituloRow.module.css'
 
 export default function TituloRow({ titulo, subtitulo, titulos, carregando, verTudoHref }) {

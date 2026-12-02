@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import { useLibrary } from '../context/LibraryContext'
-import { useModal } from '../context/ModalContext'
-import { BellIcon, HeartIcon, StarIcon } from './icons/Icons'
+import { useAuth } from '../context/AuthContext.jsx'
+import { useLibrary } from '../context/LibraryContext.jsx'
+import { useModal } from '../context/ModalContext.jsx'
+import { BellIcon, HeartIcon, StarIcon } from './icons/Icons.jsx'
 import styles from './TituloCard.module.css'
 
 export const tipoParaUrl = (tipo) => (tipo === 'SERIE' ? 'serie' : 'filme')

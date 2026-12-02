@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import { useModal } from '../context/ModalContext'
-import { MenuIcon, MoonIcon, SearchIcon, UserAvatarIcon } from './icons/Icons'
-import NotificationBell from './NotificationBell'
+import { useAuth } from '../context/AuthContext.jsx'
+import { useModal } from '../context/ModalContext.jsx'
+import { MenuIcon, MoonIcon, SearchIcon, UserAvatarIcon } from './icons/Icons.jsx'
+import NotificationBell from './NotificationBell.jsx'
 import styles from './Header.module.css'
 
 export default function Header({ menuAberto, onToggleMenu }) {

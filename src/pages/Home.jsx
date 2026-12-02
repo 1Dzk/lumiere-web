@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import * as catalogoApi from '../api/catalogo'
-import { ApiError } from '../api/client'
-import TituloGrid from '../components/TituloGrid'
-import TituloRow from '../components/TituloRow'
-import FilterBar from '../components/FilterBar'
-import { useToast } from '../context/ToastContext'
+import * as catalogoApi from '../api/catalogo.js'
+import { ApiError } from '../api/client.js'
+import TituloGrid from '../components/TituloGrid.jsx'
+import TituloRow from '../components/TituloRow.jsx'
+import FilterBar from '../components/FilterBar.jsx'
+import { useToast } from '../context/ToastContext.jsx'
 import styles from './Page.module.css'
 
 const nomesTipo = { FILME: 'filmes', SERIE: 'séries' }

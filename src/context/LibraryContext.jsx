@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import * as favoritosApi from '../api/favoritos'
-import * as desejosApi from '../api/desejos'
-import * as streamingsApi from '../api/streamings'
-import { ApiError } from '../api/client'
-import { useAuth } from './AuthContext'
-import { useToast } from './ToastContext'
+import * as favoritosApi from '../api/favoritos.js'
+import * as desejosApi from '../api/desejos.js'
+import * as streamingsApi from '../api/streamings.js'
+import { ApiError } from '../api/client.js'
+import { useAuth } from './AuthContext.jsx'
+import { useToast } from './ToastContext.jsx'
 
 const LibraryContext = createContext(null)
 

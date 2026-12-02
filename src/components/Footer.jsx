@@ -1,4 +1,4 @@
-import { MoonIcon } from './icons/Icons'
+import { MoonIcon } from './icons/Icons.jsx'
 import styles from './Footer.module.css'
 
 export default function Footer() {

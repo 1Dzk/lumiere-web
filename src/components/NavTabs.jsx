@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { CloseIcon, GridIcon, HeartIcon, MoonIcon, StarIcon, TvIcon } from './icons/Icons'
+import { CloseIcon, GridIcon, HeartIcon, MoonIcon, StarIcon, TvIcon } from './icons/Icons.jsx'
 import styles from './NavTabs.module.css'
 
 const abas = [

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import TituloCard from './TituloCard'
-import Pagination from './Pagination'
-import { SearchIcon } from './icons/Icons'
+import TituloCard from './TituloCard.jsx'
+import Pagination from './Pagination.jsx'
+import { SearchIcon } from './icons/Icons.jsx'
 import styles from './TituloGrid.module.css'
 
 const ITENS_POR_PAGINA = 18

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import * as authApi from '../api/auth'
-import { lerSessao, salvarSessao, limparSessao } from '../api/client'
+import * as authApi from '../api/auth.js'
+import { lerSessao, salvarSessao, limparSessao } from '../api/client.js'
 
 const AuthContext = createContext(null)
 

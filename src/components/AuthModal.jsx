@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { useAuth } from '../context/AuthContext'
-import { useModal } from '../context/ModalContext'
-import { useToast } from '../context/ToastContext'
-import { ApiError } from '../api/client'
-import { CloseIcon, LockIcon, MailIcon, MoonIcon, UserIcon } from './icons/Icons'
+import { useAuth } from '../context/AuthContext.jsx'
+import { useModal } from '../context/ModalContext.jsx'
+import { useToast } from '../context/ToastContext.jsx'
+import { ApiError } from '../api/client.js'
+import { CloseIcon, LockIcon, MailIcon, MoonIcon, UserIcon } from './icons/Icons.jsx'
 import styles from './AuthModal.module.css'
 
 export default function AuthModal() {

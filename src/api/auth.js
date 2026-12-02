@@ -1,4 +1,4 @@
-import { request } from './client'
+import { request } from './client.js'
 
 export function login(email, senha) {
   return request('/auth/login', { method: 'POST', body: { email, senha } })

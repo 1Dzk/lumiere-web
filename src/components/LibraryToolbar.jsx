@@ -1,6 +1,6 @@
-import Dropdown from './Dropdown'
-import { StarIcon } from './icons/Icons'
-import { opcoesOrdenacao } from '../utils/ordenarTitulos'
+import Dropdown from './Dropdown.jsx'
+import { StarIcon } from './icons/Icons.jsx'
+import { opcoesOrdenacao } from '../utils/ordenarTitulos.js'
 import styles from './LibraryToolbar.module.css'
 
 export default function LibraryToolbar({ icon: Icon, tom, total, mediaNota, generoTop, ordenarPor, onMudarOrdenacao }) {

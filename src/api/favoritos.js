@@ -1,4 +1,4 @@
-import { request } from './client'
+import { request } from './client.js'
 
 export function listar() {
   return request('/favoritos', { auth: true })

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import LibraryToolbar from '../components/LibraryToolbar'
-import ProtectedSection from '../components/ProtectedSection'
-import TituloGrid from '../components/TituloGrid'
-import { HeartIcon } from '../components/icons/Icons'
-import { useLibrary } from '../context/LibraryContext'
-import { useTitulosDetalhados } from '../hooks/useTitulosDetalhados'
-import { ordenarTitulos } from '../utils/ordenarTitulos'
+import LibraryToolbar from '../components/LibraryToolbar.jsx'
+import ProtectedSection from '../components/ProtectedSection.jsx'
+import TituloGrid from '../components/TituloGrid.jsx'
+import { HeartIcon } from '../components/icons/Icons.jsx'
+import { useLibrary } from '../context/LibraryContext.jsx'
+import { useTitulosDetalhados } from '../hooks/useTitulosDetalhados.js'
+import { ordenarTitulos } from '../utils/ordenarTitulos.js'
 import styles from './Page.module.css'
 
 function FavoritosLista() {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDownIcon } from './icons/Icons'
+import { ChevronDownIcon } from './icons/Icons.jsx'
 import styles from './Dropdown.module.css'
 
 export default function Dropdown({ value, options, onChange, placeholder = 'Selecionar' }) {

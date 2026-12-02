@@ -1,5 +1,5 @@
-import Dropdown from './Dropdown'
-import { FilterIcon } from './icons/Icons'
+import Dropdown from './Dropdown.jsx'
+import { FilterIcon } from './icons/Icons.jsx'
 import styles from './FilterBar.module.css'
 
 const opcoesTipo = [

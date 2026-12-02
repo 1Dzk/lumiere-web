@@ -1,6 +1,6 @@
-import { useAuth } from '../context/AuthContext'
-import { useModal } from '../context/ModalContext'
-import { LockIcon } from './icons/Icons'
+import { useAuth } from '../context/AuthContext.jsx'
+import { useModal } from '../context/ModalContext.jsx'
+import { LockIcon } from './icons/Icons.jsx'
 import styles from './ProtectedSection.module.css'
 
 export default function ProtectedSection({ titulo, children }) {

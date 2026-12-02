@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from './icons/Icons'
+import { ChevronLeftIcon, ChevronRightIcon } from './icons/Icons.jsx'
 import styles from './Pagination.module.css'
 
 function paginasVisiveis(pagina, total) {
